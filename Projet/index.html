@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameGuessr</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo-container">
+                <img src="logo.png" alt="GameGuessr Logo" class="logo-img">
+            </div>
+            <ul class="nav-links">
+                <li><a href=index.html>Accueil</a></li>
+                <li><a href=concept.html>Le concept</a></li>
+                <li><a href=dispo.html>Jeux Dispos</a></li>
+                <li><a href=venir.html>Jeux à venir</a></li>
+                <li><a href=contact.html>Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="hero-section" id="accueil">
+        <video autoplay loop muted playsinline class="bg-video">
+            <source src="fondSite.mp4" type="video/mp4">
+            Votre navigateur ne supporte pas les vidéos HTML5.
+        </video>
+        <div class="hero-content">
+            <h1>Bienvenue sur <span class="text-gradient">VGGuessr</span></h1>
+            <p>Le jeu ultime où vos connaissances de joueur sont mises à rude épreuve. Seriez-vous capable d’identifier l’endroit où toutes ces photos ont été prises ?</p>
+            <a href="dispo.html">
+                <button class="btn-play" id="playBtn">Jouer Maintenant</button>
+            </a>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

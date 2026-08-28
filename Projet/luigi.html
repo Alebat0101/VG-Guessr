@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luigi's Mansion 3 Guessr</title>
+    <link rel="stylesheet" href="lm3.css">
+</head>
+<body>
+
+<div id="menu">
+    <h1>Luigi's Mansion 3 Guessr</h1>
+    <p class="subtitle">
+        <strong>Explorez l'hôtel et retrouvez où chaque capture d'écran a été prise.</strong>
+    </p>
+
+    <button class="btn-info" type="button">
+        <img src="info.png" alt="informations">
+    </button>
+
+    <div class="modes">
+    
+        <div class="mode-card">
+            <h2>🔍 Détective du Manoir</h2>
+            <p>
+                Retrouvez l'emplacement exact de la capture d'écran.
+            </p>
+            <ul>
+                <li>🏨 Trouver l'étage</li>
+                <li>🚪 Trouver le palier</li>
+                <li>🛋️ Trouver la pièce</li>
+            </ul>
+            <div class="calcul-score">
+                ⭐ 100 pts : Bonne réponse dès la première tentative<br>
+                🟡 Autant de tentatives que nécessaire<br>
+                ❌ -25 pts par tentative
+            </div>
+            <div class="malus">
+                💡 Indice étage : -50 pts<br>
+                💡 Indice pièce : -75 pts<br>
+                ⏭️ Passer : 0 pt
+            </div>
+            <button id="detective">
+                Jouer
+            </button>
+        </div>
+
+        <div class="mode-card">
+            <h2>🗺️ Cartographe du Manoir</h2>
+            <p>
+                Localisez la capture d'écran directement sur la carte de l'hôtel.
+            </p>
+            <ul>
+                <li>🏨 Choisir le bon étage</li>
+                <li>📍 Cliquer sur la carte</li>
+                <li>🎯 Plus le clic est précis, plus le score est élevé</li>
+            </ul>
+            <div class="calcul-score">
+                ⭐ 50 pts : bon étage<br>
+                ⭐ Jusqu'à 50 pts : précision du clic<br>
+                🏆 Maximum : 100 pts
+            </div>
+            <div class="malus">
+                💡 Indice étage : -50 pts<br>
+                💡 Indice pièce : -75 pts<br>
+                ⏭️ Passer : 0 pt
+            </div>
+            <button id="cartographe">
+                Jouer
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<div id="infos-geolm3">
+    <h1>Qu'est-ce que Luigi's Mansion 3 Guessr ?</h1> 
+    <div class="card">
+        <p>
+            Dans ce jeu, vous devrez analyser des images tirées de <strong>Luigi’s Mansion 3</strong> et identifier correctement leur emplacement dans le manoir. 
+            Il existe <strong>167 images</strong> au total, couvrant tous les étages. Pour l’étage 15, aucune photo ne peut être prise au‑delà de la porte menant au combat contre le Roi Boo, 
+            située dans la salle de surveillance. <br><br>
+            Le jeu propose <strong>deux modes</strong>. Pour chacun d’eux, vous devrez :</p>
+            <ol>
+                <li>Choisir le nombre de photos à utiliser (entre 1 et 167).</li>
+                <li>Saisir un numéro de seed (un nombre à 6 chiffres).</li>
+            </ol>
+        <p>Ce numéro de seed détermine l’ordre exact des images. En entrant le même seed, vous obtiendrez donc la même séquence.</p>
+    </div>
+
+    <div class="card">
+        <h2>Le mode détective</h2>
+        <p>
+            Dans le mode <strong>Détective</strong>, vous devez indiquer <strong>l'étage</strong>, <strong>la pièce</strong> où la photo a été prise, ainsi que <strong>le palier</strong>. Le palier correspond au sous‑niveau de l’étage. 
+            Par exemple, l’étage 4 ne possède qu’un seul palier, tandis que l’étage 7 en compte quatre. 
+            Si vous possédez le jeu, vous pouvez connaître le palier exact en consultant la carte du jeu, où il est clairement indiqué. <br> 
+        </p>
+        <p class="warning"><strong>Attention</strong> : l’étage 2 ne comporte que le palier 2. Il n’existe pas de palier 1 pour cet étage, contrairement aux autres. </p>
+        <p>
+            Une fois toutes les informations renseignées, cliquez sur <strong>Valider</strong>. Si votre réponse est correcte, vous gagnez <strong>100 points</strong> et passez automatiquement à la photo suivante. <br> <br>
+            En cas d’erreur, vous pouvez tenter votre chance <strong>autant de fois que vous le souhaitez</strong>, mais chaque tentative incorrecte vous fait perdre 25 points. 
+            Par exemple, si vous trouvez la bonne réponse à votre 3ᵉ tentative, votre score sera de 50 points : 100 − (25 × 2) = 50. 
+        </p>
+    </div>
+
+    <div class="card">
+        <h2>Le mode cartographe</h2>
+        <p>
+            Dans le mode <strong>Cartographe</strong>, vous devez cliquer sur le bouton <strong>Afficher la carte</strong> puis indiquer <strong>l'étage</strong> où la photo a été prise, ainsi que <strong>le palier</strong>. 
+            Le palier correspond au sous‑niveau de l’étage. Par exemple, l’étage 4 ne possède qu’un seul palier, tandis que l’étage 7 en compte quatre. 
+            Si vous possédez le jeu, vous pouvez connaître le palier exact en consultant la carte du jeu, où il est clairement indiqué. <br> 
+        </p>
+        <p class="warning"><strong>Attention</strong> : l’étage 2 ne comporte que le palier 2. Il n’existe pas de palier 1 pour cet étage, contrairement aux autres. </p>
+        <p>
+            Une fois toutes les informations renseignées, cliquez sur <strong>Afficher la carte</strong> pour que la carte apparaisse et cliquer à l'endroit où la photo a été prise. 
+            Vous pouvez alors revenir à l'écran principal pour cliquer sur le bouton <strong>Valider</strong> afin de connaître votre score et passer à la photo suivante. <br> <br>
+            Dans ce mode, vous ne disposez que <strong>d'une seule tentative</strong>, et votre score est calculé immédiatement. Si vous identifiez le bon étage, vous obtenez <strong>50 points</strong>.
+            Les 50 points restants dépendent de la position exacte que vous indiquez sur la carte : plus votre localisation est proche de la véritable position, plus vous gagnez de points supplémentaires.
+        </p>
+    </div>
+
+    <div class="card">
+        <p>
+            Pour chacun des modes, si le score ne vous intéresse pas ou si vous êtes bloqué sur une image, vous pouvez cliquer sur <strong>Passer</strong> pour aller directement à la photo suivante.
+            Vous avez également la possibilité d’utiliser des indices : ils vous révéleront soit la pièce, soit l’étage où la photo a été prise. 
+            En contrepartie, l’utilisation d’un indice entraîne une perte de points.
+        </p>
+    </div>
+    <div id="button-modselection">
+        <button><strong>Retour à la sélection des modes</strong></button>
+    </div>
+</div>
+
+<div id="detective-config" class="popup hidden">
+
+    <div class="popup-content">
+        <h2>🔍 Détective du Manoir</h2>
+        <p class="popup-subtitle">
+            Configurez votre partie.
+        </p>
+
+        <div class="field">
+            <label for="nbPhotosDetective">
+                Nombre de photos (1 à 167)
+            </label>
+            <input
+                type="number"
+                id="nbPhotosDetective"
+                min="1"
+                max="167"
+                value="20">
+        </div>
+
+        <div class="field">
+            <label for="seedDetective">
+                Seed (6 chiffres)
+            </label>
+            <input
+                type="number"
+                id="seedDetective"
+                min="0"
+                max="999999"
+                placeholder="Ex : 123456">
+        </div>
+
+        <div class="popup-buttons">
+            <button id="cancelDetective">
+                Retour
+            </button>
+            <button id="startDetective">
+                Commencer la partie
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<div id="detective-game" class="game-screen">
+    <div class="game-header">
+        <h2>🔍 Détective du Manoir</h2>
+        <div class="progress">Photo 1 / 20</div>
+        <div class="score">Score : 0</div>
+    </div>
+
+    <div class="photo-container">
+        <img class="game-image" src="" alt="Photo du manoir">
+        <div class="gameMessage"></div>
+        <div class="hintText">
+            <p class="floorHintText"></p>
+            <p class="roomHintText"></p>
+        </div>
+    </div>
+
+    <div class="answers">
+        <input class="answer-etage" placeholder="Etage">
+        <input class="answer-palier" placeholder="Palier">
+        <input class="answer-piece" placeholder="Pièce">
+    </div>
+
+    <div class="game-buttons">
+        <button class="skip"><strong>Passer</strong></button>
+        <button class="floorHint">💡 <strong>Indice étage (-50 pts)</strong></button>
+        <button class="roomHint">💡 <strong>Indice pièce (-75 pts)</strong></button>
+        <button class="validate"><strong>Valider</strong></button>
+    </div>
+
+
+</div>
+
+<div id="result-screen" class="game-screen">
+    <h1>🎉 Partie terminée !</h1>
+    <div class="result-box">
+        <h2>Résultat</h2>
+        <p id="final-score">
+            Score : 0 / 0
+        </p>
+        <p id="final-correct">
+            Photos trouvées : 0 / 0
+        </p>
+    </div>
+    <button id="return-menu">
+        Retour au menu
+    </button>
+</div>
+
+
+
+<div id="cartographe-config" class="popup hidden">
+
+    <div class="popup-content">
+        <h2>🗺️ Cartographe du Manoir</h2>
+        <p class="popup-subtitle">
+            Configurez votre partie.
+        </p>
+
+        <div class="field">
+            <label for="nbPhotosCartographe">
+                Nombre de photos (1 à 167)
+            </label>
+            <input
+                type="number"
+                id="nbPhotosCartographe"
+                min="1"
+                max="167"
+                value="20">
+        </div>
+
+        <div class="field">
+            <label for="seedCartographe">
+                Seed (6 chiffres)
+            </label>
+            <input
+                type="number"
+                id="seedCartographe"
+                min="0"
+                max="999999"
+                placeholder="Ex : 123456">
+        </div>
+
+        <div class="popup-buttons">
+            <button id="cancelCarto">
+                Retour
+            </button>
+            <button id="startCartographe">
+                Commencer la partie
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<div id="cartographe-game" class="game-screen">
+
+    <div class="game-header">
+        <h2>🗺️ Cartographe du Manoir</h2>
+        <div class="progress">Photo 1 / 20</div>
+        <div class="score">Score : 0</div>
+    </div>
+
+    <div class="photo-container">
+        <img class="game-image" src="" alt="Photo du manoir">
+        <div class="gameMessage"></div>
+        <div class="hintText">
+            <p class="floorHintText"></p>
+            <p class="roomHintText"></p>
+        </div>
+    </div>
+
+    <div class="boutons-modeCartographe">
+        <button class="affiche-carte">
+            <strong>Afficher la carte</strong>
+        </button>
+    </div>
+
+    <div class="game-buttons">
+        <button class="skip"><strong>Passer</strong></button>
+        <button class="floorHint">💡 <strong>Indice étage (-50 pts)</strong></button>
+        <button class="roomHint">💡 <strong>Indice pièce (-75 pts)</strong></button>
+        <button class="validate"><strong>Valider</strong></button>
+    </div>
+</div>
+
+
+<div id="cartographe-choice" class="game-screen" style="display: none;">
+    <div class="game-header">
+        <h2>🗺️ Sélectionner un étage et un palier, puis cliquer sur la carte</h2>
+    </div>
+
+    <div class="answers">
+        <label for="floorInput"></label>
+        <input
+            type="text"
+            id="floorInput"
+            min="0"
+            placeholder="Etage"
+        >
+        <label for="landingInput"></label>
+        <input
+            type="number"
+            id="landingInput"
+            min="0"
+            placeholder="Palier"
+        >
+    </div>
+
+    <div>
+        <button id="showMap">
+            <strong>Afficher la carte</strong>
+        </button>
+    </div>
+
+    <div id="mapContainer" style="display: none;">
+        <div id="mapWrapper">
+            <img
+                id="floorMap"
+                src=""
+                alt="Carte de l'étage"
+            >
+
+            <img
+                id="mapMarker"
+                src="marqueur.png"
+                alt="Marqueur"
+                style="display: none;"
+            >
+        </div>
+    </div>
+
+    <div class="boutons-modeCartographe">
+        <button id="backToGame">
+            <strong>Revenir à l'écran principal</strong>
+        </button>
+    </div>
+</div>
+
+<div id="cartographe-results" class="game-screen" style="display: none;">
+    <div class="game-header">
+        <h2>🗺️ Cartographe du Manoir</h2>
+        <div class="progress">Photo 1 / 20</div>
+        <div class="score">Score : 0</div>
+    </div>
+
+    <div id="TrueMapContainer" style="display: none;">
+        <div id="TrueMapWrapper">
+            <img
+                id="TrueFloorMap"
+                src=""
+                alt="Carte de l'étage"
+            >
+
+            <img
+                id="TrueMapMarker"
+                src="bonmarqueur.png"
+                alt="Bon Marqueur"
+                style="display: none;"
+            >
+        </div>
+    </div>
+
+    <div id="cartographe-result-message" class="CorrectGameMessage"></div>
+
+    <div class="nextphotos-button">
+        <button id="nextCartographePhoto">
+            <strong>Photo suivante</strong>
+        </button>
+    </div>
+</div>
+
+
+<script src="data/photos.js"></script>
+<script src="game.js"></script>
+<script src="lm3.js"></script>
+
+</body>
+</html>
+
