@@ -557,6 +557,8 @@ document.getElementById("return-menu")
 
 // DÉMARRER UN MODE
 function startGame(mode, gameData) {
+    menu.classList.add("hide");
+    menu.style.display = "none";
     // Définir le mode
     gameMode = mode;
     validateLocked = false;
