@@ -151,18 +151,25 @@ h2{
     line-height:1.8;
 }
 
-.btn-info{
-    position: absolute;
-    top: 40px;
-    right: 40px;
+.btn-info {
+    position: fixed;
+    top: 50px;
     background: none;
     border: none;
     padding: 0;
     cursor: pointer;
 }
 
+#bouton-info {
+    right: 50px;
+}
+
+#bouton-retour {
+    left: 50px;
+}
+
 .btn-info img {
-    width: 100px; 
+    width: 100px;
     height: auto;
     display: block;
 }
@@ -471,7 +478,7 @@ button.roomHint {
     width: 100%; /* Permet à l'image de prendre toute la largeur du conteneur */
     height: auto; /* Maintient les proportions de l'image */
     border-radius: 15px; /* Arrondit les coins (ajuste la valeur selon le rendu voulu) */
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0,15); /* Optionnel : ajoute une légère ombre pour le relief */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15); /* Optionnel : ajoute une légère ombre pour le relief */
 }
 
 #mapMarker, #TrueMapMarker {

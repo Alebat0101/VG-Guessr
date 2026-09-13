@@ -37,6 +37,11 @@ const btnInfo = document.querySelector('.btn-info');
 const modes = document.getElementById('menu');
 const infosGeolm3 = document.getElementById('infos-geolm3');
 const btnRetour = document.getElementById('button-modselection')
+const boutonRetour = document.getElementById('bouton-retour');
+
+boutonRetour.addEventListener('click', () => {
+    window.location.href = 'dispo.html';
+});
 
 btnInfo.addEventListener('click', () => {
   modes.style.display = 'none';         // Cache le menu
@@ -553,6 +558,7 @@ document.getElementById("return-menu")
             .style.display = "none";
         // Afficher le menu
         menu.classList.remove("hide");
+        menu.style.display = "block";
     });
 
 // DÉMARRER UN MODE
